@@ -76,5 +76,9 @@ class BoundaryTest(unittest.TestCase):
         self.assertIn("[crlf-in-input]", output)
         self.assertNotIn("MISSING INFORMATION", output)
 
+    def test_own_rules_match_own_docs(self):
+        root = EXAMPLE.parent.parent
+        self.assertEqual(self.run_tool("verify", str(root / "boundary.toml"), str(root))[0], 0)
+
     def test_example_rules_load(self):
         self.assertEqual(len(boundary.load_rules(EXAMPLE)["rule"]), 5)

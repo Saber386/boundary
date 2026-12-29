@@ -1,0 +1,20 @@
+# This project's own limits, checked in CI.
+
+[require]
+"steps to reproduce" = 'reproduc|steps|\bpoc\b'
+
+[[rule]]
+id = "rules-file-trusted"
+statement = "Whoever writes the rules file is trusted."
+source = "SECURITY.md"
+quote = "The rules file is trusted input."
+ask = "Can this happen with a harmless rules file and only a hostile report?"
+all = ['rules? file|\.toml', 'regex|regular expression|redos|hang']
+
+[[rule]]
+id = "result-is-a-hint"
+statement = "A wrong or missing match is not a vulnerability."
+source = "SECURITY.md"
+quote = "The result of a check is a hint, not a security decision."
+ask = "Does this do anything beyond producing a wrong match?"
+all = ['bypass|evade|false (positive|negative)', '\bmatch|\bcheck']
