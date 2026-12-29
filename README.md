@@ -41,3 +41,10 @@ possibly covered and 4 not covered.
 - The rejected reports had been read before the rules were written, so 17 of 60 is
   flattering. The accepted reports had not been read.
 - One project and five rules. The curl rules are unofficial and not endorsed by curl.
+- `evaluate.py` produced these numbers, but the dataset it reads is not published yet, so
+  nobody else can repeat the test today.
+
+## Status
+
+An early prototype, built and tested with AI help, to find out whether maintainers want
+this. MIT licensed.
