@@ -1,0 +1,46 @@
+# Unofficial example written from curl's public documentation. Not endorsed by curl.
+# Every regular expression in "all" must match somewhere in the report (case ignored).
+
+[require]
+"affected version" = '\d+\.\d+\.\d+|\b[0-9a-f]{7,40}\b'
+"steps to reproduce" = 'reproduc|proof of concept|\bpoc\b'
+
+[[rule]]
+id = "crlf-in-input"
+statement = "Users may pass CR and LF bytes to curl options. curl does not clean them."
+source = "docs/VULN-DISCLOSURE-POLICY.md"
+quote = "we reject the idea of *CRLF injection* as a security problem"
+ask = "Can a remote server trigger this without the application passing the CR/LF itself?"
+all = ['crlf|\\r\\n|carriage.return', 'inject|smuggl', 'CURLOPT_\w+|--[a-z][a-z-]+|operand']
+
+[[rule]]
+id = "hsts-share-threads"
+statement = "An HSTS cache must not be shared between threads running at the same time."
+source = "docs/libcurl/opts/CURLSHOPT_SHARE.md"
+quote = "It is not supported to share the HSTS between multiple concurrent threads."
+ask = "Does this happen without sharing the HSTS cache between concurrent threads?"
+all = ['CURL_LOCK_DATA_HSTS|shared.{0,10}hsts', '\bthreads?\b|\brace\b']
+
+[[rule]]
+id = "remove-handle-in-callback"
+statement = "A handle must not be removed from inside a libcurl callback."
+source = "docs/libcurl/curl_multi_remove_handle.md"
+quote = "but not from within any libcurl callback function"
+ask = "Does this happen when the handle is removed outside a callback?"
+all = ['curl_multi_remove_handle', '(from|inside|within)\b.{0,60}callback']
+
+[[rule]]
+id = "setopt-during-transfer"
+statement = "Options must not be changed while a transfer is in progress."
+source = "docs/libcurl/curl_easy_setopt.md"
+quote = "while a transfer is still in progress may cause undefined and undesired behavior"
+ask = "Does this happen when options are only set between transfers?"
+all = ['curl_easy_setopt|\bsetopt\b', 'setopt.{0,80}(from|inside|in) (a |the )?(\w+ )?callback|callback.{0,40}calls.{0,10}curl_easy_setopt|mid-transfer']
+
+[[rule]]
+id = "unshare-in-use"
+statement = "Data must not be unshared while a transfer is using the shared object."
+source = "docs/libcurl/opts/CURLSHOPT_UNSHARE.md"
+quote = "Do not remove types from a shared object that is being in use."
+ask = "Does this happen when unsharing only between transfers?"
+all = ['CURLSHOPT_UNSHARE', '\bthreads?\b|\brace\b']
