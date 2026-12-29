@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boundary-check"
+version = "0.1.0"
+description = "Check vulnerability reports against a project's documented security limits"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+
+[project.scripts]
+boundary = "boundary:main"
+
+[tool.setuptools]
+py-modules = ["boundary"]
