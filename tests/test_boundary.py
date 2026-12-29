@@ -70,5 +70,11 @@ class BoundaryTest(unittest.TestCase):
             code, output = self.run_tool("check", self.write("bad.toml", text), self.rules)
             self.assertEqual(code, 2, output)
 
+    def test_example_report(self):
+        code, output = self.run_tool("check", str(EXAMPLE), str(EXAMPLE.with_name("report.md")))
+        self.assertEqual(code, 1)
+        self.assertIn("[crlf-in-input]", output)
+        self.assertNotIn("MISSING INFORMATION", output)
+
     def test_example_rules_load(self):
         self.assertEqual(len(boundary.load_rules(EXAMPLE)["rule"]), 5)
