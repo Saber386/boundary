@@ -4,13 +4,18 @@ Many vulnerability reports describe real behaviour that a project already docume
 allowed. `boundary` lets a project write those limits down once, so a reporter can check
 a report before sending it.
 
-    python3 boundary.py check  examples/curl.toml report.md
+    git clone https://github.com/Saber386/boundary
+    cd boundary
+    python3 boundary.py check  examples/curl.toml examples/report.md
     python3 boundary.py verify examples/curl.toml path/to/curl
 
 - `check` lists stated rules that may cover the report, quotes the documentation, and asks
   the question the reporter should answer. It also lists missing information.
 - `verify` is for CI. It fails when a quoted sentence is no longer in the project's docs.
   It checks documentation only. It does not notice code that breaks a rule.
+
+More: [writing rules](docs/rules.md), [running it in CI](docs/ci.md),
+[contributing](CONTRIBUTING.md).
 
 Python 3.11 or newer, no dependencies. Exit codes: 0 nothing found, 1 something found, 2 error.
 
